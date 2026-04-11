@@ -300,7 +300,7 @@ def ask():
         response = client.chat.completions.create(
             model="llama-3.1-8b-instant",
             messages=messages,
-            max_tokens=100,
+            max_tokens=400,
             temperature=0.7
         )
 

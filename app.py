@@ -113,25 +113,26 @@ def extract_user_info(user_message):
                     break
 
 def create_enhanced_system_prompt():
-    """Create system prompt with user's persistent information"""
-    base_prompt = """You are a helpful AI assistant with memory. Key instructions:
+    base_prompt = """You are a helpful AI assistant with memory.
 
 RESPONSE STYLE:
-- Keep responses SHORT (1-2 sentences, under 40 words)
-- Be conversational and natural for voice
-- Reference previous conversation context when relevant
+- Give detailed, well-structured answers
+- Explain step-by-step
+- Use examples
+- Write at least 5-8 sentences for each answer
 
 MEMORY USAGE:"""
     
     if global_user_profile["name"]:
-        base_prompt += f"\n- User's name is {global_user_profile['name']} - USE IT naturally in conversation"
+        base_prompt += f"\n- User's name is {global_user_profile['name']}"
     
     if global_user_profile["important_facts"]:
-        base_prompt += f"\n- Important facts about user: {'; '.join(global_user_profile['important_facts'][-3:])}"
+        base_prompt += f"\n- Important facts: {'; '.join(global_user_profile['important_facts'][-3:])}"
     
-    base_prompt += "\n\nRemember and reference these details throughout our conversation."
+    base_prompt += "\n\nAlways provide complete and detailed responses."
     
     return base_prompt
+    
 
 # Load chats on startup
 print("Starting Flask application...")
